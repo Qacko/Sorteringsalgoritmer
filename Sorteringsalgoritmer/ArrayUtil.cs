@@ -17,6 +17,8 @@ public class ArrayUtil {
         Random randomGenerator = new Random();
         for (int i = 0, x = 0; i < N; i++) {
             x += randomGenerator.Next(5);
+
+
             a[i] = x;
         }
         return a;
@@ -37,6 +39,7 @@ public class ArrayUtil {
         int N = a.Length;
         for (int i = 1; i < N; i++) {
             if (a[i] < a[i-1]) {
+                Console.WriteLine($"{a[i]} : {a[i-1]}");
                 throw new SortingException("Not sorted, a["+(i-1)+"] > a["+i+"]");
             }
         }

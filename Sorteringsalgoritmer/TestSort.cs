@@ -26,6 +26,12 @@ public class TestSort
         {
             N *= 2;
             int[] a = create(N, ordered);
+       
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();  // <---------- let cleanup happen
+
+
             t1 = timeit(sorter, a);
             Console.WriteLine("T(" + N + ")=" + t1);
             ArrayUtil.TestOrdered(a);
@@ -55,7 +61,7 @@ public class TestSort
 
     public static void Main() 
     {
-        IntSorter sorter = new MergeSorter();
+        IntSorter sorter = new StandardSort();
         
         int firstN = 1000000;
         //int N = 50000000;
